@@ -1,5 +1,5 @@
-import type { ProfileDetail, ProfileParams } from '../types/member'
-import { http } from '../utils/http'
+import type { ProfileDetail, ProfileParams } from '@/types/member'
+import { http } from '@/utils/http'
 
 /**
  * 获取个人信息

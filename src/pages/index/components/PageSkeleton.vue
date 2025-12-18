@@ -1,20 +1,7 @@
 <template name="skeleton">
   <view is="components/XtxSwiper">
     <view class="carousel XtxSwiper--carousel">
-      <swiper :circular="true" :interval="3000" current="0" autoplay="false">
-        <swiper-item
-          style="
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            transform: translate(0%, 0px) translateZ(0px);
-          "
-        >
-          <navigator class="navigator XtxSwiper--navigator" hover-class="none">
-            <image class="image XtxSwiper--image sk-image" mode="aspectFill"></image>
-          </navigator>
-        </swiper-item>
-      </swiper>
+      <!-- App 端控制台未知报错，删除 swiper 错误消失？ -->
       <view class="indicator XtxSwiper--indicator">
         <text class="dot XtxSwiper--dot active XtxSwiper--active"></text>
         <text class="dot XtxSwiper--dot"></text>
@@ -24,47 +11,65 @@
       </view>
     </view>
   </view>
-  <view is="pages/index/components/CP">
-    <view class="category CP--category">
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-163 sk-text">居家</text>
+  <view is="pages/index/components/CategoryPanel">
+    <view class="category CategoryPanel--category">
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-382 sk-text"
+          >居家</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-44 sk-text">锦鲤</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-248 sk-text"
+          >锦鲤</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-938 sk-text">服饰</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-184 sk-text"
+          >服饰</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-648 sk-text">母婴</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-202 sk-text"
+          >母婴</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-29 sk-text">个护</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-664 sk-text"
+          >个护</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-71 sk-text">严选</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-805 sk-text"
+          >严选</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-325 sk-text">数码</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-445 sk-text"
+          >数码</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-393 sk-text">运动</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-512 sk-text"
+          >运动</text
+        >
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-787 sk-text">杂项</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-61 sk-text">杂项</text>
       </navigator>
-      <navigator class="category-item CP--category-item" hover-class="none">
-        <image class="icon CP--icon sk-image"></image>
-        <text class="text CP--text sk-transparent sk-text-14-2857-531 sk-text">品牌</text>
+      <navigator class="category-item CategoryPanel--category-item" hover-class="none">
+        <image class="icon CategoryPanel--icon sk-image"></image>
+        <text class="text CategoryPanel--text sk-transparent sk-text-14-2857-863 sk-text"
+          >品牌</text
+        >
       </navigator>
     </view>
   </view>
@@ -72,10 +77,10 @@
     <view class="panel HotPanel--panel hot HotPanel--hot">
       <view class="item HotPanel--item">
         <view class="title HotPanel--title">
-          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-766 sk-text"
+          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-739 sk-text"
             >特惠推荐</text
           >
-          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-8 sk-text"
+          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-229 sk-text"
             >精选全攻略</text
           >
         </view>
@@ -86,10 +91,10 @@
       </view>
       <view class="item HotPanel--item">
         <view class="title HotPanel--title">
-          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-837 sk-text"
+          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-73 sk-text"
             >爆款推荐</text
           >
-          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-967 sk-text"
+          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-879 sk-text"
             >最受欢迎</text
           >
         </view>
@@ -100,10 +105,10 @@
       </view>
       <view class="item HotPanel--item">
         <view class="title HotPanel--title">
-          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-898 sk-text"
+          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-323 sk-text"
             >一站买全</text
           >
-          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-804 sk-text"
+          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-50 sk-text"
             >精心优选</text
           >
         </view>
@@ -114,10 +119,10 @@
       </view>
       <view class="item HotPanel--item">
         <view class="title HotPanel--title">
-          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-490 sk-text"
+          <text class="title-text HotPanel--title-text sk-transparent sk-text-14-2857-70 sk-text"
             >新鲜好物</text
           >
-          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-137 sk-text"
+          <text class="title-desc HotPanel--title-desc sk-transparent sk-text-14-2857-877 sk-text"
             >生活加分项</text
           >
         </view>
@@ -130,21 +135,19 @@
   </view>
 </template>
 
-<style>
-/*
-此文件为开发者工具生成，生成时间: 2024/11/4下午10:35:17
+<style lang="scss">
+/* #ifdef H5 || APP-PLUS */
+/* 修复 H5 端骨架屏样式异常 */
+/* 原因：H5 端样式自动开启 scoped 隔离，导致骨架屏的基础样式被隔离 */
+@import '../styles/category.scss';
+@import '../styles/hot.scss';
+@import '@/components/styles/XtxSwiper.scss';
+/* #endif */
 
-在 C:\Users\LXQ-010605\Desktop\QD2\07Study\yiHero-shop\dist\dev\mp-weixin\pages\index\index.wxss 中引入样式
-```
-@import "./index.skeleton.wxss";
-```
-
-更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
-*/
 .sk-transparent {
   color: transparent !important;
 }
-.sk-text-3-5714-553 {
+.sk-text-3-5714-536 {
   background-image: linear-gradient(
     transparent 3.5714%,
     #eeeeee 0%,
@@ -161,7 +164,7 @@
   color: transparent !important;
   background-repeat: repeat-y !important;
 }
-.sk-text-14-2857-544 {
+.sk-text-14-2857-28 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -171,7 +174,7 @@
   background-size: 100% 39.2rpx;
   position: relative !important;
 }
-.sk-text-14-2857-163 {
+.sk-text-14-2857-382 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -181,7 +184,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-44 {
+.sk-text-14-2857-248 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -191,7 +194,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-938 {
+.sk-text-14-2857-184 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -201,7 +204,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-648 {
+.sk-text-14-2857-202 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -211,7 +214,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-29 {
+.sk-text-14-2857-664 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -221,7 +224,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-71 {
+.sk-text-14-2857-805 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -231,7 +234,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-325 {
+.sk-text-14-2857-445 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -241,7 +244,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-393 {
+.sk-text-14-2857-512 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -251,7 +254,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-787 {
+.sk-text-14-2857-61 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -261,7 +264,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-531 {
+.sk-text-14-2857-863 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -271,7 +274,7 @@
   background-size: 100% 36.4rpx;
   position: relative !important;
 }
-.sk-text-14-2857-766 {
+.sk-text-14-2857-739 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -281,7 +284,7 @@
   background-size: 100% 44.8rpx;
   position: relative !important;
 }
-.sk-text-14-2857-8 {
+.sk-text-14-2857-229 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -291,7 +294,7 @@
   background-size: 100% 33.6rpx;
   position: relative !important;
 }
-.sk-text-14-2857-837 {
+.sk-text-14-2857-73 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -301,7 +304,7 @@
   background-size: 100% 44.8rpx;
   position: relative !important;
 }
-.sk-text-14-2857-967 {
+.sk-text-14-2857-879 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -311,7 +314,7 @@
   background-size: 100% 33.6rpx;
   position: relative !important;
 }
-.sk-text-14-2857-898 {
+.sk-text-14-2857-323 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -321,7 +324,7 @@
   background-size: 100% 44.8rpx;
   position: relative !important;
 }
-.sk-text-14-2857-804 {
+.sk-text-14-2857-50 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -331,7 +334,7 @@
   background-size: 100% 33.6rpx;
   position: relative !important;
 }
-.sk-text-14-2857-490 {
+.sk-text-14-2857-70 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -341,7 +344,7 @@
   background-size: 100% 44.8rpx;
   position: relative !important;
 }
-.sk-text-14-2857-137 {
+.sk-text-14-2857-877 {
   background-image: linear-gradient(
     transparent 14.2857%,
     #eeeeee 0%,
@@ -349,6 +352,16 @@
     transparent 0%
   ) !important;
   background-size: 100% 33.6rpx;
+  position: relative !important;
+}
+.sk-text-0-0000-363 {
+  background-image: linear-gradient(
+    transparent 0%,
+    #eeeeee 0%,
+    #eeeeee 100%,
+    transparent 0%
+  ) !important;
+  background-size: 100% 32rpx;
   position: relative !important;
 }
 .sk-image {

@@ -1,5 +1,5 @@
-import type { GoodsResult } from '../types/goods'
-import { http } from '../utils/http'
+import type { GoodsResult } from '@/types/goods'
+import { http } from '@/utils/http'
 
 /**
  * 商品详情

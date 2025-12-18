@@ -1,8 +1,6 @@
-import { http } from './../utils/http'
-
-// 存放路径: src/services/home.ts
-import type { BannerItem, CategoryItem, HotItem, GuessItem } from '../types/home'
-import type { PageParams, PageResult } from '../types/global'
+import type { PageParams, PageResult } from '@/types/global'
+import type { BannerItem, CategoryItem, GuessItem, HotItem } from '@/types/home'
+import { http } from '@/utils/http'
 
 /**
  * 首页-广告区域-小程序
@@ -28,7 +26,6 @@ export const getHomeCategoryAPI = () => {
   })
 }
 
-// services/home.ts
 /**
  * 首页-热门推荐-小程序
  */
@@ -39,7 +36,6 @@ export const getHomeHotAPI = () => {
   })
 }
 
-// src/services/home.ts
 /**
  * 猜你喜欢-小程序
  */

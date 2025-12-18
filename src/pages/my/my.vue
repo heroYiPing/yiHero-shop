@@ -1,34 +1,31 @@
 // src/pages/my/my.vue
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useMemberStore } from '../../stores'
-
-import { useGuessList } from '../../composables'
-
+import { useGuessList } from '@/composables'
+import { useMemberStore } from '@/stores'
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
 // 订单选项
 const orderTypes = [
-  { type: 1, text: '待付款', icon: 'icon-currency' },
-  { type: 2, text: '待发货', icon: 'icon-gift' },
-  { type: 3, text: '待收货', icon: 'icon-check' },
-  { type: 4, text: '待评价', icon: 'icon-comment' },
+  { type: '1', text: '待付款', icon: 'icon-currency' },
+  { type: '2', text: '待发货', icon: 'icon-gift' },
+  { type: '3', text: '待收货', icon: 'icon-check' },
+  { type: '4', text: '待评价', icon: 'icon-comment' },
 ]
-
+// 获取会员信息
 const memberStore = useMemberStore()
 
 const { guessRef, onScrolltolower } = useGuessList()
 </script>
 
 <template>
-  <scroll-view class="viewport" scroll-y enable-back-to-top @scrolltolower="onScrolltolower">
+  <scroll-view enable-back-to-top @scrolltolower="onScrolltolower" class="viewport" scroll-y>
     <!-- 个人资料 -->
     <view class="profile" :style="{ paddingTop: safeAreaInsets!.top + 'px' }">
       <!-- 情况1：已登录 -->
       <view class="overview" v-if="memberStore.profile">
         <navigator url="/pagesMember/profile/profile" hover-class="none">
-          <image class="avatar" mode="aspectFill" :src="memberStore.profile.avatar"></image>
+          <image class="avatar" :src="memberStore.profile.avatar" mode="aspectFill"></image>
         </navigator>
         <view class="meta">
           <view class="nickname">
@@ -45,7 +42,7 @@ const { guessRef, onScrolltolower } = useGuessList()
           <image
             class="avatar gray"
             mode="aspectFill"
-            src="http://yjy-xiaotuxian-dev.oss-cn-beijing.aliyuncs.com/picture/2021-04-06/db628d42-88a7-46e7-abb8-659448c33081.png"
+            src="https://yjy-xiaotuxian-dev.oss-cn-beijing.aliyuncs.com/picture/2021-04-06/db628d42-88a7-46e7-abb8-659448c33081.png"
           ></image>
         </navigator>
         <view class="meta">
@@ -82,7 +79,9 @@ const { guessRef, onScrolltolower } = useGuessList()
           {{ item.text }}
         </navigator>
         <!-- 客服 -->
+        <!-- #ifdef MP-WEIXIN -->
         <button class="contact icon-handset" open-type="contact">售后</button>
+        <!-- #endif -->
       </view>
     </view>
     <!-- 猜你喜欢 -->
@@ -108,7 +107,7 @@ page {
 
 /* 用户信息 */
 .profile {
-  margin-top: 20rpx;
+  margin-top: 30rpx;
   position: relative;
 
   .overview {
@@ -140,7 +139,7 @@ page {
   }
 
   .nickname {
-    max-width: 350rpx;
+    max-width: 180rpx;
     margin-bottom: 16rpx;
     font-size: 30rpx;
 
@@ -212,6 +211,9 @@ page {
         display: block;
         font-size: 60rpx;
         color: #ff9545;
+      }
+      &::after {
+        border: none;
       }
     }
     .contact {

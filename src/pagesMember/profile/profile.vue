@@ -1,77 +1,88 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import type { ProfileDetail, ProfileParams, Gender } from '../../types/member'
-import { getMemberProfileAPI, putMemberProfileAPI } from '../../services/profile'
-import { useMemberStore } from '../../stores'
+import { getMemberProfileAPI, putMemberProfileAPI } from '@/services/profile'
+import { useMemberStore } from '@/stores'
+import type { Gender, ProfileDetail } from '@/types/member'
+import { formatDate } from '@/utils'
+import { onLoad } from '@dcloudio/uni-app'
+import { ref } from 'vue'
 
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
-const memberStore = useMemberStore()
-// 获取个人信息,修改个人信息需提供初始值
+
+// 获取个人信息，修改个人信息需提供初始值
 const profile = ref({} as ProfileDetail)
 const getMemberProfileData = async () => {
   const res = await getMemberProfileAPI()
   profile.value = res.result
+  // 同步 Store 的头像和昵称，用于我的页面展示
+  memberStore.profile!.avatar = res.result.avatar
+  memberStore.profile!.nickname = res.result.nickname
 }
 
+onLoad(() => {
+  getMemberProfileData()
+})
+
+const memberStore = useMemberStore()
+// 修改头像
 const onAvatarChange = () => {
-  // 调用拍照选择图片的api
+  // 调用拍照/选择图片
+  // 选择图片条件编译
+  // #ifdef H5 || APP-PLUS
+  // 微信小程序从基础库 2.21.0 开始， wx.chooseImage 停止维护，请使用 uni.chooseMedia 代替
+  uni.chooseImage({
+    count: 1,
+    success: (res) => {
+      // 文件路径
+      const tempFilePaths = res.tempFilePaths
+      // 上传
+      uploadFile(tempFilePaths[0])
+    },
+  })
+  // #endif
+
+  // #ifdef MP-WEIXIN
+  // uni.chooseMedia 仅支持微信小程序端
   uni.chooseMedia({
-    mediaType: ['image'], // 图片
-    count: 1, // 文件个数
-    /* sourceType: ['album', 'camera'], */
+    // 文件个数
+    count: 1,
+    // 文件类型
+    mediaType: ['image'],
     success: (res) => {
       // 本地路径
       const { tempFilePath } = res.tempFiles[0]
-      // 文件上传
-      uni.uploadFile({
-        url: '/member/profile/avatar',
-        name: 'file', // 后端数据字段名
-        filePath: tempFilePath, // 新头像
-        success: (res) => {
-          // 判断状态码是否上传成功
-          if (res.statusCode === 200) {
-            // 提取头像
-            const { avatar } = JSON.parse(res.data).result
-            // 当前页面更新头像
-            profile.value!.avatar = avatar
-            // 更新 Store 头像
-            memberStore.profile!.avatar = avatar
-            uni.showToast({ icon: 'success', title: '更新成功' })
-          } else {
-            uni.showToast({ icon: 'error', title: '出现错误' })
-          }
-        },
-      })
+      // 上传
+      uploadFile(tempFilePath)
+    },
+  })
+  // #endif
+}
+
+// 文件上传-兼容小程序端、H5端、App端
+const uploadFile = (file: string) => {
+  // 文件上传
+  uni.uploadFile({
+    url: '/member/profile/avatar',
+    name: 'file',
+    filePath: file,
+    success: (res) => {
+      if (res.statusCode === 200) {
+        const avatar = JSON.parse(res.data).result.avatar
+        // 个人信息页数据更新
+        profile.value!.avatar = avatar
+        // Store头像更新
+        memberStore.profile!.avatar = avatar
+        uni.showToast({ icon: 'success', title: '更新成功' })
+      } else {
+        uni.showToast({ icon: 'error', title: '出现错误' })
+      }
     },
   })
 }
 
-const onSubmit = async () => {
-  // 提交表单
-  const { nickname, gender, birthday, profession } = profile.value!
-  const data: ProfileParams = {
-    nickname,
-    gender,
-    birthday,
-    profession,
-    provinceCode: fullLocationCode[0],
-    cityCode: fullLocationCode[1],
-    countyCode: fullLocationCode[2],
-  }
-  // 提交接口
-  let res = await putMemberProfileAPI(data)
-  // 更新Store 昵称
-  memberStore.profile!.nickname = nickname
-  uni.showToast({ icon: 'success', title: '保存成功' })
-  setTimeout(() => {
-    // 页面跳转
-    uni.switchTab({ url: '/pages/my/my' })
-  }, 500)
-}
-
-const onGenderChange: UniHelper.RadioGroupOnChange = (e: any) => {
-  profile.value!.gender = e.detail.value as Gender
+// 修改性别
+const onGenderChange: UniHelper.RadioGroupOnChange = (ev) => {
+  profile.value.gender = ev.detail.value as Gender
 }
 
 // 修改生日
@@ -88,9 +99,24 @@ const onFullLocationChange: UniHelper.RegionPickerOnChange = (ev) => {
   fullLocationCode = ev.detail.code!
 }
 
-onMounted(() => {
-  getMemberProfileData()
-})
+// 点击保存提交表单
+const onSubmit = async () => {
+  const { nickname, gender, birthday } = profile.value
+  const res = await putMemberProfileAPI({
+    nickname,
+    gender,
+    birthday,
+    provinceCode: fullLocationCode[0],
+    cityCode: fullLocationCode[1],
+    countyCode: fullLocationCode[2],
+  })
+  // 更新Store昵称
+  memberStore.profile!.nickname = res.result.nickname
+  uni.showToast({ icon: 'success', title: '保存成功' })
+  setTimeout(() => {
+    uni.navigateBack()
+  }, 400)
+}
 </script>
 
 <template>
@@ -102,7 +128,7 @@ onMounted(() => {
     </view>
     <!-- 头像 -->
     <view class="avatar">
-      <view class="avatar-content" @tap="onAvatarChange">
+      <view @tap="onAvatarChange" class="avatar-content">
         <image class="image" :src="profile?.avatar" mode="aspectFill" />
         <text class="text">点击修改头像</text>
       </view>
@@ -113,7 +139,7 @@ onMounted(() => {
       <view class="form-content">
         <view class="form-item">
           <text class="label">账号</text>
-          <text class="account">{{ profile?.account }}</text>
+          <text class="account placeholder">{{ profile?.account }}</text>
         </view>
         <view class="form-item">
           <text class="label">昵称</text>
@@ -136,35 +162,38 @@ onMounted(() => {
           <text class="label">生日</text>
           <picker
             @change="onBirthdayChange"
-            class="picker"
             mode="date"
-            start="1900-01-01"
-            :end="new Date()"
+            class="picker"
             :value="profile?.birthday"
+            start="1900-01-01"
+            :end="formatDate(new Date())"
           >
             <view v-if="profile?.birthday">{{ profile?.birthday }}</view>
             <view class="placeholder" v-else>请选择日期</view>
           </picker>
         </view>
+        <!-- 只有微信小程序端内置了省市区数据 -->
+        <!-- #ifdef MP-WEIXIN -->
         <view class="form-item">
           <text class="label">城市</text>
           <picker
             @change="onFullLocationChange"
-            class="picker"
             mode="region"
+            class="picker"
             :value="profile?.fullLocation?.split(' ')"
           >
-            <view v-if="profile?.fullLocation">{{ profile?.fullLocation }}</view>
+            <view v-if="profile?.fullLocation">{{ profile.fullLocation }}</view>
             <view class="placeholder" v-else>请选择城市</view>
           </picker>
         </view>
+        <!-- #endif -->
         <view class="form-item">
           <text class="label">职业</text>
-          <input class="input" type="text" placeholder="请填写职业" v-model="profile!.profession" />
+          <input class="input" type="text" placeholder="请填写职业" :value="profile?.profession" />
         </view>
       </view>
       <!-- 提交按钮 -->
-      <button class="form-button" @tap="onSubmit">保 存</button>
+      <button @tap="onSubmit" class="form-button">保 存</button>
     </view>
   </view>
 </template>
@@ -183,6 +212,7 @@ page {
   background-repeat: no-repeat;
 }
 
+// 导航栏
 .navbar {
   position: relative;
 
@@ -209,6 +239,7 @@ page {
   }
 }
 
+// 头像
 .avatar {
   text-align: center;
   width: 100%;
@@ -234,6 +265,7 @@ page {
   }
 }
 
+// 表单
 .form {
   background-color: #f4f4f4;
 

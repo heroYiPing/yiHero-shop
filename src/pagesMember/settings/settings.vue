@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { useMemberStore } from '../../stores'
-
-//
+import { useMemberStore } from '@/stores'
 
 const memberStore = useMemberStore()
 // 退出登录
 const onLogout = () => {
+  // 模态弹窗
   uni.showModal({
-    content: '确定退出登录？',
-    confirmText: '确定',
-    cancelText: '取消',
+    content: '是否退出登录？',
+    confirmColor: '#27BA9B',
     success: (res) => {
       if (res.confirm) {
+        // 清理用户信息
         memberStore.clearProfile()
+        // 返回上一页
         uni.navigateBack()
       }
     },
@@ -28,19 +28,21 @@ const onLogout = () => {
         我的收货地址
       </navigator>
     </view>
+    <!-- #ifdef MP-WEIXIN -->
     <!-- 列表2 -->
     <view class="list">
       <button hover-class="none" class="item arrow" open-type="openSetting">授权管理</button>
       <button hover-class="none" class="item arrow" open-type="feedback">问题反馈</button>
       <button hover-class="none" class="item arrow" open-type="contact">联系我们</button>
     </view>
+    <!-- #endif -->
     <!-- 列表3 -->
     <view class="list">
-      <navigator hover-class="none" class="item arrow" url=" ">关于小兔鲜儿</navigator>
+      <button hover-class="none" class="item arrow">关于小兔鲜儿</button>
     </view>
     <!-- 操作按钮 -->
     <view class="action" v-if="memberStore.profile">
-      <view class="button" @tap="onLogout">退出登录</view>
+      <view @tap="onLogout" class="button">退出登录</view>
     </view>
   </view>
 </template>

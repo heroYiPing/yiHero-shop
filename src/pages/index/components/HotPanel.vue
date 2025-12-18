@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HotItem } from '../../../types/home.d'
+import type { HotItem } from '@/types/home'
 
 // 定义 props 接收数据
 defineProps<{

@@ -1,6 +1,6 @@
+import type { LoginResult } from '@/types/member'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { LoginResult } from '../../types/member'
 
 // 定义 Store
 export const useMemberStore = defineStore(
@@ -26,19 +26,17 @@ export const useMemberStore = defineStore(
       clearProfile,
     }
   },
-  /* {
-    persist: true,
-  }, */
   {
-    // 配置持久化
+    // 网页端配置
+    // persist: true,
+    // 小程序端配置
     persist: {
-      // 调整为兼容多端的API
       storage: {
-        setItem(key, value) {
-          uni.setStorageSync(key, value)
-        },
         getItem(key) {
           return uni.getStorageSync(key)
+        },
+        setItem(key, value) {
+          uni.setStorageSync(key, value)
         },
       },
     },

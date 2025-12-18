@@ -10,7 +10,7 @@
  *   4. 添加 token 请求头标识
  */
 
-import { useMemberStore } from '../stores'
+import { useMemberStore } from '@/stores'
 
 const baseURL = 'https://pcapi-xiaotuxian-front-devtest.itheima.net'
 
